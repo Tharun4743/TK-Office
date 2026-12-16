@@ -10,7 +10,27 @@
 
 ---
 
-## 🖼️ Visual Preview & System Architecture
+## 🖼️ Visual Preview
+
+> 📘 Full technical specification and architectural notes are available in [REPORT.pdf](REPORT.pdf) and [DEVELOPMENT.md](DEVELOPMENT.md).
+
+---
+
+## Existing Solutions & Critical Gaps
+
+- **Cloud Dependency & Privacy Exposure**: Most mobile office suites require active internet connectivity, cloud account sign-ins, or server-side document processing for conversions and PDF utilities, exposing sensitive documents to third-party servers.
+- **Fragmented Tooling**: Users frequently need separate apps for rich-text editing, spreadsheets with formulas, presentations, PDF annotation/page manipulation, and format conversion.
+- **Weak Offline Security & Recovery**: Lightweight local editors often lack OS-level biometric/PIN vaulting for private files and transactional crash recovery for unsaved edits.
+
+---
+
+## Proposed Solution
+
+TK Office consolidates a complete office and PDF productivity suite into a single **100% offline Android application** built with Flutter and Material 3. All document parsing, formula evaluation, slide rendering, PDF annotation/manipulation, bidirectional format conversion, and biometric vaulting execute locally on-device with SQLite-backed recent-file indexing and debounced autosave recovery.
+
+---
+
+## Technical Approach & System Architecture
 
 ```mermaid
 flowchart TB
@@ -33,7 +53,17 @@ flowchart TB
     State --> Storage["On-Device Storage & Android SAF (file_picker / open_file)"]
 ```
 
-> 📘 Full technical specification and architectural notes are available in [REPORT.pdf](REPORT.pdf) and [DEVELOPMENT.md](DEVELOPMENT.md).
+- **State & Persistence**: provider coordinates UI state across editors and tools, backed by sqflite for recent-file indexing and debounced autosave recovery snapshots, plus shared_preferences and Android Storage Access Framework (ile_picker, open_file).
+- **Document & PDF Engines**: lutter_quill + rchive/xml handle Writer .docx/.rtf/.txt workflows; excel, csv, and a custom FormulaEngine power Sheets; pdfx, syncfusion_flutter_pdf, pdf, and printing drive PDF viewing, editing, merging, splitting, compression, encryption, and printing.
+- **On-Device Security**: Android MethodChannel biometric/PIN authentication protects the private document vault without external network calls.
+
+---
+
+## Impact
+
+- **Zero-Cloud Privacy**: 100% on-device execution ensures sensitive documents, conversions, and vault files never leave the user's Android device.
+- **Unified Mobile Workflow**: Replaces multiple single-purpose apps with integrated Writer, Sheets, Slides, PDF Editor, and Conversion Center modules.
+- **Resilient Productivity**: Debounced autosave crash recovery and SQLite indexing prevent data loss during mobile multitasking or unexpected interruptions.
 
 ---
 
