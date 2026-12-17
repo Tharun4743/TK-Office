@@ -53,8 +53,8 @@ flowchart TB
     State --> Storage["On-Device Storage & Android SAF (file_picker / open_file)"]
 ```
 
-- **State & Persistence**: provider coordinates UI state across editors and tools, backed by sqflite for recent-file indexing and debounced autosave recovery snapshots, plus shared_preferences and Android Storage Access Framework (ile_picker, open_file).
-- **Document & PDF Engines**: lutter_quill + rchive/xml handle Writer .docx/.rtf/.txt workflows; excel, csv, and a custom FormulaEngine power Sheets; pdfx, syncfusion_flutter_pdf, pdf, and printing drive PDF viewing, editing, merging, splitting, compression, encryption, and printing.
+- **State & Persistence**: provider coordinates UI state across editors and tools, backed by sqflite for recent-file indexing and debounced autosave recovery snapshots, plus shared_preferences and Android Storage Access Framework (file_picker, open_file).
+- **Document & PDF Engines**: flutter_quill + rchive/xml handle Writer .docx/.rtf/.txt workflows; excel, csv, and a custom FormulaEngine power Sheets; pdfx, syncfusion_flutter_pdf, pdf, and printing drive PDF viewing, editing, merging, splitting, compression, encryption, and printing.
 - **On-Device Security**: Android MethodChannel biometric/PIN authentication protects the private document vault without external network calls.
 
 ---
